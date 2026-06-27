@@ -1,0 +1,9 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="1899EconomyOverhaulFixed.vcxproj" Id="0ef50fcd-d92f-406f-8391-0f514557eced">
+    <BuildType Solution="Debug|x64" Project="Release" />
+  </Project>
+</Solution>
