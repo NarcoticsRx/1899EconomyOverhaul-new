@@ -155,23 +155,23 @@ bool IsNearVendor()
 
 	VendorCoord vendors[] = {
 		// General Stores
-		{ 1328.14f, -1293.62f, 77.02f, 10.0f },    // Rhodes General Store
-		{ 2825.26f, -1317.92f, 46.76f, 10.0f },    // Saint Denis General Store
-		{ -784.60f, -1323.84f, 43.88f, 10.0f },    // Blackwater General Store
-		{ -1791.44f, -387.39f, 160.33f, 10.0f },   // Strawberry General Store
-		{ -1303.25f, 394.29f, 95.43f, 10.0f },     // Wallace Station General Store
-		{ -322.22f, 803.36f, 117.88f, 10.0f },     // Valentine General Store
-		{ -3685.53f, -2623.51f, -13.43f, 10.0f },  // Armadillo General Store
-		{ -5487.17f, -2939.08f, -0.39f, 10.0f },   // Tumbleweed General Store
+		{ 1328.14f, -1293.62f, 77.02f, 15.0f },    // Rhodes General Store
+		{ 2825.26f, -1317.92f, 46.76f, 15.0f },    // Saint Denis General Store
+		{ -784.60f, -1323.84f, 43.88f, 15.0f },    // Blackwater General Store
+		{ -1791.44f, -387.39f, 160.33f, 15.0f },   // Strawberry General Store
+		{ -1303.25f, 394.29f, 95.43f, 15.0f },     // Wallace Station General Store
+		{ -322.22f, 803.36f, 117.88f, 15.0f },     // Valentine General Store
+		{ -3685.53f, -2623.51f, -13.43f, 15.0f },  // Armadillo General Store
+		{ -5487.17f, -2939.08f, -0.39f, 15.0f },   // Tumbleweed General Store
 
 		// Fences
-		{ 1320.41f, -1142.74f, 82.35f, 10.0f },    // Rhodes Fence
-		{ 1419.28f, 271.99f, 89.56f, 10.0f },      // Emerald Ranch Fence
-		{ 3027.20f, 561.79f, 44.72f, 10.0f },      // Van Horn Fence
-		{ 2859.12f, -1200.39f, 49.59f, 10.0f },    // Saint Denis Fence
+		{ 1320.41f, -1142.74f, 82.35f, 15.0f },    // Rhodes Fence
+		{ 1419.28f, 271.99f, 89.56f, 15.0f },      // Emerald Ranch Fence
+		{ 3027.20f, 561.79f, 44.72f, 15.0f },      // Van Horn Fence
+		{ 2859.12f, -1200.39f, 49.59f, 15.0f },    // Saint Denis Fence
 		{ 720.08f, -826.85f, 50.19f, 15.0f },      // Horse Fence
 
-		// Stables (Larger radius for mounted bounds)
+		// Stables
 		{ -873.78f, -1356.30f, 43.57f, 20.0f },    // Blackwater Stables
 		{ -1811.00f, -564.45f, 155.97f, 20.0f },   // Strawberry Stables
 		{ -358.96f, 787.96f, 116.18f, 20.0f },     // Valentine Stables
@@ -181,23 +181,23 @@ bool IsNearVendor()
 		{ -5508.33f, -3044.38f, -2.55f, 20.0f },   // Tumbleweed Stables
 
 		// Trappers & Butchers
-		{ -1005.96f, -541.27f, 98.98f, 10.0f },    // Riggs Station Trapper
-		{ 2076.99f, 1000.71f, 112.56f, 10.0f },    // Roanoke Ridge Trapper
-		{ 2832.55f, -1225.92f, 47.66f, 10.0f },    // Saint Denis Trapper
-		{ -751.13f, -1284.83f, 43.28f, 10.0f },    // Blackwater Butcher
-		{ 1296.24f, -1279.75f, 75.82f, 10.0f },    // Rhodes Butcher
-		{ 2817.66f, -1329.98f, 46.51f, 10.0f },    // Saint Denis Butcher
-		{ -341.20f, 767.32f, 116.71f, 10.0f },     // Valentine Butcher
-		{ -5508.18f, -2947.73f, -1.87f, 10.0f },   // Tumbleweed Butcher
+		{ -1005.96f, -541.27f, 98.98f, 15.0f },    // Riggs Station Trapper
+		{ 2076.99f, 1000.71f, 112.56f, 15.0f },    // Roanoke Ridge Trapper
+		{ 2832.55f, -1225.92f, 47.66f, 15.0f },    // Saint Denis Trapper
+		{ -751.13f, -1284.83f, 43.28f, 15.0f },    // Blackwater Butcher
+		{ 1296.24f, -1279.75f, 75.82f, 15.0f },    // Rhodes Butcher
+		{ 2817.66f, -1329.98f, 46.51f, 15.0f },    // Saint Denis Butcher
+		{ -341.20f, 767.32f, 116.71f, 15.0f },     // Valentine Butcher
+		{ -5508.18f, -2947.73f, -1.87f, 15.0f },   // Tumbleweed Butcher
 
 		// Law Enforcement (Bounties)
-		{ 1361.10f, -1303.97f, 77.77f, 10.0f },    // Rhodes Sherriff Station
-		{ 2506.67f, -1308.65f, 48.95f, 10.0f },    // Saint Denis Police Department
-		{ -1808.12f, -349.78f, 164.66f, 10.0f },   // Strawberry Sherriff Station
-		{ -276.11f, 805.19f, 119.38f, 10.0f },     // Valentine Sherriff Station
-		{ -5529.46f, -2929.35f, -1.36f, 10.0f },   // Tumbleweed Sherriff Office
-		{ -762.38f, -1268.27f, 44.04f, 10.0f },    // Blackwater Police Station
-		{ 2908.17f, 1312.62f, 44.94f, 10.0f }      // Annesburg Sherriff Office
+		{ 1361.10f, -1303.97f, 77.77f, 15.0f },    // Rhodes Sherriff Station
+		{ 2506.67f, -1308.65f, 48.95f, 15.0f },    // Saint Denis Police Department
+		{ -1808.12f, -349.78f, 164.66f, 15.0f },   // Strawberry Sherriff Station
+		{ -276.11f, 805.19f, 119.38f, 15.0f },     // Valentine Sherriff Station
+		{ -5529.46f, -2929.35f, -1.36f, 15.0f },   // Tumbleweed Sherriff Office
+		{ -762.38f, -1268.27f, 44.04f, 15.0f },    // Blackwater Police Station
+		{ 2908.17f, 1312.62f, 44.94f, 15.0f }      // Annesburg Sherriff Office
 	};
 
 	for (const auto& vendor : vendors)
