@@ -8,7 +8,6 @@
 #include <chrono>
 #include "script.h"
 
-// Replaces GetTickCount() to avoid heuristic AV flags
 unsigned long long GetTimeMS() {
 	return std::chrono::duration_cast<std::chrono::milliseconds>(
 		std::chrono::steady_clock::now().time_since_epoch()
@@ -264,6 +263,7 @@ bool IsNearCampGamblingZone()
 // Global state trackers
 int g_prev_loop_balance = -1;
 int g_escrow_balance = 0;
+bool g_first_payout_pending = false;
 static unsigned long long s_lastDeathTime = 0;
 static bool g_transactionProcessed = false;
 
@@ -344,7 +344,8 @@ void update()
 		if (current_balance == 0) {
 			if ((GetTimeMS() - s_lastDeathTime) > 15000) {
 				g_escrow_balance = std::abs(balance_diff);
-				Log("ESCROW: Total confiscation detected. Exact amount stored: %s", FormatMoney(g_escrow_balance).c_str());
+				g_first_payout_pending = true;
+				Log("ESCROW: Total confiscation detected. Exact amount stored: %s. First payout shield armed.", FormatMoney(g_escrow_balance).c_str());
 			}
 			else {
 				Log("ESCROW: Player died. Escrow capture bypassed.");
@@ -372,9 +373,20 @@ void update()
 				Log("ESCROW: Exact refund match detected. Shielding %s from taxes.", FormatMoney(g_escrow_balance).c_str());
 				taxable_income = 0; // Shield the refund
 				g_escrow_balance = 0; // Clear escrow
+				g_first_payout_pending = false; // Disarm first payout shield if it was still active
+			}
+			else if (g_first_payout_pending) {
+				Log("ESCROW: First post-confiscation payout detected. Shielding %s from taxes. Preserving exact match escrow of %s.",
+					FormatMoney(taxable_income).c_str(), FormatMoney(g_escrow_balance).c_str());
+				taxable_income = 0; // Shield this first payout
+				g_first_payout_pending = false; // Disarm the first payout shield
+
+				// Notice we DO NOT clear g_escrow_balance here! 
+				// It stays armed in the background for a future exact match.
 			}
 			else {
-				Log("ESCROW: Income (%s) does not exactly match escrow (%s). Taxing normally.", FormatMoney(taxable_income).c_str(), FormatMoney(g_escrow_balance).c_str());
+				Log("ESCROW: Income (%s) does not match escrow (%s), and first payout shield was already used. Taxing normally.",
+					FormatMoney(taxable_income).c_str(), FormatMoney(g_escrow_balance).c_str());
 			}
 		}
 
@@ -466,6 +478,7 @@ void ScriptMain() {
 
 	g_prev_loop_balance = -1;
 	g_escrow_balance = 0;
+	g_first_payout_pending = false;
 	g_transactionProcessed = false;
 	InitSettings();
 	main_loop();

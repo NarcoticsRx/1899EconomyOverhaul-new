@@ -1,8 +1,8 @@
 ﻿  main.cpp
-C:\Users\devin\source\repos\1899EconomyOverhaulFixed\main.cpp(50,49): warning C4244: 'return': conversion from 'Any' to 'int', possible loss of data
+C:\Users\devin\source\repos\1899EconomyOverhaulFixed\main.cpp(49,49): warning C4244: 'return': conversion from 'Any' to 'int', possible loss of data
   Generating code
-  1 of 159 functions ( 0.6%) were compiled, the rest were copied from previous compilation.
+  6 of 159 functions ( 3.8%) were compiled, the rest were copied from previous compilation.
     0 functions were new in current compilation
-    1 functions had inline decision re-evaluated but remain unchanged
+    2 functions had inline decision re-evaluated but remain unchanged
   Finished generating code
   1899EconomyOverhaulFixed.vcxproj -> C:\Users\devin\source\repos\1899EconomyOverhaulFixed\x64\Release\1899EconomyOverhaulFixed.asi
